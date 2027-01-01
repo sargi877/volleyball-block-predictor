@@ -1,0 +1,10 @@
+vnl_1.5
+crops/
+*.pt
+*.mp4
+*.jpg
+__pycache__/
+.venv/
+.vscode/
+train.csv
+val.csv

@@ -1,0 +1,7 @@
+opencv-python
+pandas
+matplotlib
+scikit-learn
+torch
+torchvision
+ultralytics
