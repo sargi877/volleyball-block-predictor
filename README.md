@@ -6,7 +6,7 @@ I took 1100 attacks (set -> spike) from 7 Volleyball Nations League matches and 
 
 ## results
 
-38% of the attacks get blocked, so always saying "not blocked" already gives 62% accuracy. That's why I look at AUC (0.5 = coin flip, 1.0 = perfect).
+38% of the attacks get blocked, so accuracy is not a good metric, i took roc auc
 
 Every match gets to be the test match once, so the model never sees plays from the match it's tested on.
 
@@ -40,18 +40,6 @@ I also wrote a small ball tracker. YOLO finds everything that looks like a ball 
 
 ![height of the ball](track.png)
 
-Round hills = the ball is flying, sharp corners = somebody touched it.
-
-## files
-
-- `data.py` - makes the tables from the labels and tests the simple model
-- `video.py` - shows random attacks with the prediction and the real answer (any key = next, q = quit)
-- `blockers.py` - cuts out the area around the net, mirrored so the attack is always from the left
-- `train_cnn.py` - trains ResNet18 on the crops
-- `resnet_test.py` - ResNet18 only reads the crops, small model on top
-- `detect.py` - runs YOLO on a video and saves all the boxes (needs your own `test.mp4` and ball weights `ball.pt`)
-- `mytrack.py` - the tracker, works right away with the `detections.csv` in this repo
-
 ## how to run
 
 ```
@@ -67,11 +55,6 @@ python resnet_test.py
 python video.py
 ```
 
-## what I would try next
-
-- find the real position of the net, the camera moves a bit
-- predict only real "monster" blocks and not every touch
-- use a few frames and not just one picture
 
 ## dataset
 
