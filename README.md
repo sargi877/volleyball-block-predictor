@@ -45,6 +45,9 @@ I also wrote a small ball tracker. YOLO finds everything that looks like a ball 
 ```
 pip install -r requirements.txt
 ```
+## how to view for yourself
+launch video.py, choose mode, you'll be able to see the model at work at the val dataset, not sure how to make this pipeline work on a random match though
+
 
 Put the dataset folder `vnl_1.5` here, then:
 
