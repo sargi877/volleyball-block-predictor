@@ -40,7 +40,7 @@ for _, play in fast.iterrows():
             img = cv2.imread(f"{DATA}/{play['video']}/{f:06d}.jpg")
             if img is None:                              
                 continue
-            img = cv2.resize(img, None, fx=3, fy=3)      # they're tiny, so make it 3x bigger
+            img = cv2.resize(img, None, fx=3, fy=3)     
             cv2.putText(img, f"blocked: {p:.0%}", (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
             if f >= play['spike_frame']:
                 text = "BLOCKED" if play['blocked'] else "not blocked"
